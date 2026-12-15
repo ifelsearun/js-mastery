@@ -32,3 +32,11 @@ let mul = (x, y) => x * y;
 
 console.log(mul(5, 4));
 
+
+
+let originals = [1, 2, 3, 4];
+
+let doubled = originals.map(item => item * 2);
+
+console.log(doubled);
+
