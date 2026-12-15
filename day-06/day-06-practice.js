@@ -6,7 +6,14 @@ console.log(hello('Arun'));
 console.log(hello());
 
 (function (name){
-    alert(`Hello ${name}`);
+    console.log(`Hello ${name}`);
 })
 
 ('Arundas');
+
+
+let greet = name => {console.log(`Hello ${name}`)}
+
+greet('Arun');
+
+
