@@ -1,17 +1,16 @@
-function pow(x, n){
-    let result = x;
+const myText = "I am a string";
+const newString = myText.replace("string", "suasage");
 
-    for (let i = 1; i < n; i++){
-        result *= x;
-    }
-    return result;
-}
+console.log(myText);
+console.log(newString);
 
-const x = +prompt('X : ');
-const n = +prompt('N : ');
+const myList = ["I", "Love", "Chocolate"];
+const myString = myList.join('-');
 
-if (n < 1){
-    console.log(`Pow ${n} is nt supported, please use positive numbers.`);;
-}else {
-    console.log(pow(x, n));
-}
+console.log(myList);
+console.log(myString);
+
+const myNumber = Math.random(1,100);
+console.log(myNumber);
+
+
