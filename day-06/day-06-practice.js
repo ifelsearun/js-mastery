@@ -26,3 +26,9 @@ let result = add(25, 35);
 
 console.log(result);
 
+
+
+let mul = (x, y) => x * y;
+
+console.log(mul(5, 4));
+
