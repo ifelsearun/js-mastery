@@ -12,8 +12,17 @@ console.log(hello());
 ('Arundas');
 
 
+
+
 let greet = name => {console.log(`Hello ${name}`)}
 
 greet('Arun');
 
+
+
+let add = (a, b) => {return a + b};
+
+let result = add(25, 35);
+
+console.log(result);
 
