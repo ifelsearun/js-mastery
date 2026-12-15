@@ -4,3 +4,9 @@ function hello(name='chris'){
 
 console.log(hello('Arun'));
 console.log(hello());
+
+(function (name){
+    alert(`Hello ${name}`);
+})
+
+('Arundas');
