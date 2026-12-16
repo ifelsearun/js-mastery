@@ -20,8 +20,9 @@ Grounded in curriculum material from **The Odin Project**, **JavaScript.info** (
 11. [Making Decisions in Code: Conditionals (MDN Guide)](#11-making-decisions-in-code-conditionals-mdn-guide)
 12. [Function Basics in JavaScript (JavaScript.info Guide)](#12-function-basics-in-javascript-javascriptinfo-guide)
 13. [Advanced Function Concepts: Scope, Conflicts & Arrow Functions (MDN Guide)](#13-advanced-function-concepts-scope-conflicts--arrow-functions-mdn-guide)
-14. [Hands-On Assignment Walkthroughs & Solutions](#14-hands-on-assignment-walkthroughs--solutions)
-15. [Best Practices & Common Pitfalls Cheat Sheet](#15-best-practices--common-pitfalls-cheat-sheet)
+14. [Function Return Values & Utility Libraries (MDN Guide)](#14-function-return-values--utility-libraries-mdn-guide)
+15. [Hands-On Assignment Walkthroughs & Solutions](#15-hands-on-assignment-walkthroughs--solutions)
+16. [Best Practices & Common Pitfalls Cheat Sheet](#16-best-practices--common-pitfalls-cheat-sheet)
 
 ---
 
@@ -1270,7 +1271,145 @@ Functions drive web interactivity when paired with DOM Event Handlers:
 
 ---
 
-## 14. Hands-On Assignment Walkthroughs & Solutions
+## 14. Function Return Values & Utility Libraries (MDN Guide)
+
+Understanding how functions return values, how returned data is substituted into expressions, how to build reusable function libraries, and how to implement parameter validation.
+
+---
+
+### A. What is a Return Value?
+
+A **return value** is the output returned by a function when it finishes executing.
+
+```
++--------------------------+
+|  Function Input (Params) |
++--------------------------+
+             │
+             ▼
++--------------------------+
+|   Function Body Logic    |
++--------------------------+
+             │
+             ▼
++--------------------------+
+|   return Result Value    |
++--------------------------+
+```
+
+* **Functions with Return Values**: Functions like `string.replace("cold", "warm")` or `Math.floor()` process input parameters and return a new value that can be assigned to a variable or passed into another calculation:
+  ```javascript
+  const myText = "The weather is cold";
+  const newString = myText.replace("cold", "warm");
+  console.log(newString); // "The weather is warm"
+  ```
+* **Functions without Return Values (`void` / `undefined`)**: Functions designed purely for side effects (e.g., displaying a notification on screen or logging to the console) return `undefined` implicitly:
+  ```javascript
+  function displayAlert(msg) {
+    console.log(msg); // Performs side effect (logging), returns undefined
+  }
+  ```
+
+---
+
+### B. Returning Values with the `return` Keyword
+
+The `return` keyword stops function execution and sends a value back to the calling code.
+
+#### 1. Return Value Substitution in Expressions
+When a function with a return value is called inside a larger expression, JavaScript executes the function call first and **substitutes its return value** directly into the statement before continuing evaluation:
+
+```javascript
+function random(number) {
+  return Math.floor(Math.random() * number);
+}
+
+// Function calls are evaluated and substituted first:
+// If random(WIDTH) -> 500, random(HEIGHT) -> 200, random(50) -> 35
+ctx.arc(random(WIDTH), random(HEIGHT), random(50), 0, 2 * Math.PI);
+
+// Evaluates as if written:
+// ctx.arc(500, 200, 35, 0, 2 * Math.PI);
+```
+
+---
+
+### C. Building Custom Math & Utility Functions
+
+Creating reusable custom functions for mathematical operations (squared, cubed, factorial):
+
+```javascript
+// Calculates the square of a number
+function squared(num) {
+  return num * num;
+}
+
+// Calculates the cube of a number
+function cubed(num) {
+  return num * num * num;
+}
+
+// Calculates the factorial of a number
+function factorial(num) {
+  if (num < 0) return undefined; // Input validation for negative numbers
+  if (num === 0) return 1;
+  let x = num - 1;
+  while (x > 1) {
+    num *= x;
+    x--;
+  }
+  return num;
+}
+```
+
+---
+
+### D. Integrating Functions with DOM Event Handlers
+
+Connecting custom math functions to HTML inputs and updating paragraph text dynamically:
+
+```javascript
+const input = document.querySelector(".numberInput");
+const para = document.querySelector("p");
+
+input.addEventListener("change", () => {
+  const num = parseFloat(input.value); // Convert text input to floating-point number
+  
+  if (isNaN(num)) {
+    para.textContent = "You need to enter a number!";
+  } else {
+    para.textContent = `${num} squared is ${squared(num)}. `;
+    para.textContent += `${num} cubed is ${cubed(num)}. `;
+    para.textContent += `${num} factorial is ${factorial(num)}. `;
+  }
+});
+```
+
+* **`parseFloat(string)`**: Parses string arguments and returns floating-point numbers.
+* **`isNaN(value)`**: Tests whether a value is `NaN` (Not-a-Number), returning `true` if invalid and `false` if numeric.
+
+---
+
+### E. Parameter Validation & Utility Libraries
+
+#### 1. Parameter Validation & Error Handling
+To prevent unexpected application crashes, validate required input parameters and handle invalid data early:
+
+```javascript
+function calculateCircumference(radius) {
+  if (typeof radius !== "number" || radius <= 0) {
+    return undefined; // Return fallback or undefined for invalid inputs
+  }
+  return 2 * Math.PI * radius;
+}
+```
+
+#### 2. Creating Custom Function Libraries
+As scripts grow, organize helper routines into reusable utility modules or functions to maximize code reusability across projects.
+
+---
+
+## 15. Hands-On Assignment Walkthroughs & Solutions
 
 Complete solution code for all curriculum exercises covering basic math, variable reassignment, and percentage calculations:
 
@@ -1332,7 +1471,7 @@ alert(num1 + num2); // Outputs: 3
 
 ---
 
-## 15. Best Practices & Common Pitfalls Cheat Sheet
+## 16. Best Practices & Common Pitfalls Cheat Sheet
 
 ### ✅ Do's
 - **Default to `const`**: Use `const` for all variable declarations by default; only switch to `let` when reassignment is required.
