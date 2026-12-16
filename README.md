@@ -19,8 +19,9 @@ Grounded in curriculum material from **The Odin Project**, **JavaScript.info** (
 10. [JavaScript String Methods & Search (W3Schools Guide)](#10-javascript-string-methods--search-w3schools-guide)
 11. [Making Decisions in Code: Conditionals (MDN Guide)](#11-making-decisions-in-code-conditionals-mdn-guide)
 12. [Function Basics in JavaScript (JavaScript.info Guide)](#12-function-basics-in-javascript-javascriptinfo-guide)
-13. [Hands-On Assignment Walkthroughs & Solutions](#13-hands-on-assignment-walkthroughs--solutions)
-14. [Best Practices & Common Pitfalls Cheat Sheet](#14-best-practices--common-pitfalls-cheat-sheet)
+13. [Advanced Function Concepts: Scope, Conflicts & Arrow Functions (MDN Guide)](#13-advanced-function-concepts-scope-conflicts--arrow-functions-mdn-guide)
+14. [Hands-On Assignment Walkthroughs & Solutions](#14-hands-on-assignment-walkthroughs--solutions)
+15. [Best Practices & Common Pitfalls Cheat Sheet](#15-best-practices--common-pitfalls-cheat-sheet)
 
 ---
 
@@ -1110,7 +1111,166 @@ checkPermission(); // Checks permission, returns true/false
 
 ---
 
-## 13. Hands-On Assignment Walkthroughs & Solutions
+## 13. Advanced Function Concepts: Scope, Conflicts & Arrow Functions (MDN Guide)
+
+A deeper dive into function scope, lexical environments, scope chain resolution, variable conflict prevention, anonymous functions, arrow functions, and DOM event handling.
+
+---
+
+### A. Functions vs. Methods
+
+In JavaScript, functions can be defined independently or attached as properties to objects:
+* **Built-in Browser Functions**: Standalone functions provided globally by the browser environment (e.g., `prompt()`, `alert()`).
+* **Custom Functions**: User-defined functions created using function declarations or expressions (`function myFunc() { ... }`).
+* **Methods**: Functions that are defined inside or attached to an **object** property (e.g., `string.replace()`, `Array.join()`, `Math.random()`, `console.log()`, `document.querySelector()`).
+
+```javascript
+// Standalone function call
+alert("Hello");
+
+// Method call (attached to the console object)
+console.log("Hello");
+```
+
+---
+
+### B. Function Scope & Scope Conflicts
+
+#### 1. Global Scope vs. Function Scope
+* **Global Scope**: Any variable declared outside of all functions is in the **global scope**. Global variables are accessible everywhere throughout the script.
+* **Function (Local) Scope**: Variables declared inside a function are isolated to that function. They cannot be read or modified from outside the function block.
+
+```javascript
+const x = 1; // Global scope
+
+function a() {
+  const y = 2; // Function scope (local to 'a')
+  console.log(x); // Accesses global x (1)
+  console.log(y); // Accesses local y (2)
+}
+
+// console.log(y); // ReferenceError: y is not defined
+```
+
+#### 2. Lexical Scope & The Scope Chain (Nested Functions)
+Functions can be nested inside other functions. JavaScript resolves variables using **lexical scoping**:
+* An **inner (child) function** has access to variables defined in its own scope, its parent (outer) function's scope, and the global scope.
+* An **outer (parent) function** does **NOT** have access to variables defined inside its child functions.
+
+```javascript
+const globalVar = "Global";
+
+function outerFunction() {
+  const outerVar = "Outer";
+
+  function innerFunction() {
+    const innerVar = "Inner";
+    // Accesses innerVar, outerVar, and globalVar
+    console.log(`${innerVar} -> ${outerVar} -> ${globalVar}`);
+  }
+
+  innerFunction(); // Executed inside outerFunction
+  // console.log(innerVar); // ReferenceError: innerVar is not defined in outerFunction scope
+}
+
+outerFunction();
+```
+
+#### 3. Scope Conflicts & Variable Naming
+When variables in different scopes share the exact same name, scope conflicts can occur:
+* **Variable Shadowing**: The local variable inside a function shadows (overrides) the outer variable of the same name within that local scope.
+* **Namespace Isolation**: Scoping prevents naming collisions when integrating multiple third-party libraries or scripts. Encapsulating logic inside functions ensures that identical variable names in separate scripts do not overwrite each other globally.
+
+```javascript
+const user = "Global User";
+
+function showUser() {
+  const user = "Local User"; // Shadows global 'user' inside showUser
+  console.log(user); // "Local User"
+}
+
+showUser();
+console.log(user); // "Global User" (Global variable remains unchanged)
+```
+
+---
+
+### C. Anonymous Functions & Arrow Functions
+
+#### 1. Anonymous Functions
+An **anonymous function** is a function created without a name. They are commonly passed directly as **callback arguments** into event listeners or higher-order functions:
+
+```javascript
+const button = document.querySelector("button");
+
+// Anonymous function passed as an event listener callback
+button.addEventListener("click", function() {
+  alert("Button clicked!");
+});
+```
+
+#### 2. Arrow Functions (`() => { ... }`)
+ES6 introduced **arrow functions**, offering a cleaner and more concise syntax for writing function expressions:
+
+```javascript
+// Standard Anonymous Function
+button.addEventListener("click", function(event) {
+  console.log(event);
+});
+
+// Equivalent Arrow Function
+button.addEventListener("click", (event) => {
+  console.log(event);
+});
+```
+
+#### Concise Arrow Function Rules:
+1. **Single Parameter**: If the arrow function takes exactly one parameter, parentheses `()` can be omitted:
+   ```javascript
+   const double = n => n * 2;
+   ```
+2. **Implicit Return (Single Expression)**: If the body contains only a single expression, curly braces `{}` and the `return` keyword can be omitted. The expression result is returned automatically:
+   ```javascript
+   const add = (a, b) => a + b; // Implicitly returns a + b
+   ```
+3. **Multiline Arrow Functions**: If the function contains multiple statements, curly braces `{}` and an explicit `return` statement are required:
+   ```javascript
+   const calculateTotal = (price, tax) => {
+     const subtotal = price * (1 + tax);
+     return subtotal.toFixed(2);
+   };
+   ```
+
+---
+
+### D. Event Handling with Functions
+
+Functions drive web interactivity when paired with DOM Event Handlers:
+
+```html
+<button id="btn">Click Me</button>
+<p id="output"></p>
+
+<script>
+  const btn = document.querySelector("#btn");
+  const output = document.querySelector("#output");
+
+  // Named Handler Function
+  function handleButtonClick() {
+    output.textContent = "Button was clicked!";
+  }
+
+  // Registering event listener with named function reference
+  btn.addEventListener("click", handleButtonClick);
+
+  // Alternative: Registering with concise Arrow Function
+  // btn.addEventListener("click", () => output.textContent = "Button clicked!");
+</script>
+```
+
+---
+
+## 14. Hands-On Assignment Walkthroughs & Solutions
 
 Complete solution code for all curriculum exercises covering basic math, variable reassignment, and percentage calculations:
 
@@ -1172,7 +1332,7 @@ alert(num1 + num2); // Outputs: 3
 
 ---
 
-## 14. Best Practices & Common Pitfalls Cheat Sheet
+## 15. Best Practices & Common Pitfalls Cheat Sheet
 
 ### ✅ Do's
 - **Default to `const`**: Use `const` for all variable declarations by default; only switch to `let` when reassignment is required.
