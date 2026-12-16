@@ -1,42 +1,23 @@
 <!doctype html>
 <html lang="en-US">
-
-<head>
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Function scope example</title>
-</head>
+    <title>Function library example</title>
+    <style>
+      input {
+        font-size: 2em;
+        margin: 10px 1px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <input class="numberInput" type="text" />
+    <p></p>
 
-<body>
     <script>
-        const x = 1;
-
-        function a() {
-            const y = 2;
-            output(z);
-        }
-
-        function b() {
-            const z = 3;
-            output(y);
-        }
-
-        function output(value) {
-            const para = document.createElement("p");
-            document.body.appendChild(para);
-            para.textContent = `Value: ${value}`;
-        }
-
-        if (x === 1) {
-            var c = 4;
-            var d = 5;
-        }
-
-        for (let i = 0; i <= 1; i++) {
-            var e = 6;
-            var f = 7;
-        }
-            </script>
-</body>
-
+      const input = document.querySelector(".numberInput");
+      const para = document.querySelector("p");
+    </script>
+  </body>
 </html>
