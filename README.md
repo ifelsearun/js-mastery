@@ -18,8 +18,9 @@ Grounded in curriculum material from **The Odin Project**, **JavaScript.info** (
 9. [Handling Text: Strings in JavaScript](#9-handling-text-strings-in-javascript)
 10. [JavaScript String Methods & Search (W3Schools Guide)](#10-javascript-string-methods--search-w3schools-guide)
 11. [Making Decisions in Code: Conditionals (MDN Guide)](#11-making-decisions-in-code-conditionals-mdn-guide)
-12. [Hands-On Assignment Walkthroughs & Solutions](#12-hands-on-assignment-walkthroughs--solutions)
-13. [Best Practices & Common Pitfalls Cheat Sheet](#13-best-practices--common-pitfalls-cheat-sheet)
+12. [Function Basics in JavaScript (JavaScript.info Guide)](#12-function-basics-in-javascript-javascriptinfo-guide)
+13. [Hands-On Assignment Walkthroughs & Solutions](#13-hands-on-assignment-walkthroughs--solutions)
+14. [Best Practices & Common Pitfalls Cheat Sheet](#14-best-practices--common-pitfalls-cheat-sheet)
 
 ---
 
@@ -905,7 +906,211 @@ if (inputName) {
 
 ---
 
-## 12. Hands-On Assignment Walkthroughs & Solutions
+---
+
+## 12. Function Basics in JavaScript (JavaScript.info Guide)
+
+Functions are the main "building blocks" of JavaScript programs. They allow code to be called multiple times without repetition (**DRY principle**: Don't Repeat Yourself).
+
+---
+
+### A. Function Declarations & Invocation
+
+To create a function declaration, use the `function` keyword, followed by the function name, parameters in parentheses `()`, and the body enclosed in curly braces `{}`:
+
+```javascript
+// Function Declaration
+function showMessage() {
+  console.log("Hello, World!");
+}
+
+// Function Invocation (Call)
+showMessage();
+showMessage(); // Can be called multiple times
+```
+
+---
+
+### B. Local vs. Outer (Global) Variables
+
+#### 1. Local Variables
+Variables declared inside a function are **local** to that function and cannot be accessed from outside:
+
+```javascript
+function showMessage() {
+  let message = "Hello, I'm JavaScript!"; // Local variable
+  console.log(message);
+}
+
+showMessage(); // "Hello, I'm JavaScript!"
+// console.log(message); // ReferenceError: message is not defined
+```
+
+#### 2. Outer (Global) Variables
+A function has full access to **outer (global) variables** and can read or modify them:
+
+```javascript
+let userName = 'John';
+
+function showMessage() {
+  userName = 'Bob'; // Modifies the outer variable
+  let message = `Hello, ${userName}!`;
+  console.log(message);
+}
+
+console.log(userName); // "John" (before function call)
+showMessage();         // "Hello, Bob!"
+console.log(userName); // "Bob" (after function call)
+```
+
+#### 3. Variable Shadowing
+If a local variable inside a function shares the same name as an outer variable, the local variable **shadows** (overrides) the outer variable within the function block:
+
+```javascript
+let userName = 'John';
+
+function showMessage() {
+  let userName = "Bob"; // Declare local variable with same name
+  let message = `Hello, ${userName}`; // Uses local variable "Bob"
+  console.log(message);
+}
+
+showMessage();         // "Hello, Bob"
+console.log(userName); // "John" (outer variable remains untouched)
+```
+
+---
+
+### C. Function Parameters & Arguments
+
+* **Parameters**: The variable names listed in the function definition (e.g., `from`, `text`).
+* **Arguments**: The actual values passed to the function when it is invoked (e.g., `'Ann'`, `'Hello!'`).
+
+```javascript
+function showMessage(from, text) { // Parameters: from, text
+  console.log(`${from}: ${text}`);
+}
+
+showMessage('Ann', 'Hello!'); // Arguments: 'Ann', 'Hello!' -> "Ann: Hello!"
+showMessage('Ann', "What's up?"); // Arguments: 'Ann', "What's up?" -> "Ann: What's up?"
+```
+
+> 💡 **Pass-by-Value (Copying)**: Passing arguments to a function copies their values into local parameters. Changing a parameter inside the function does **not** affect the original variable outside.
+
+---
+
+### D. Default Parameter Values
+
+If an argument is omitted during invocation, its corresponding parameter defaults to `undefined`.
+
+#### 1. ES6 Default Parameter Syntax (Preferred)
+Specify default values directly in the parameter list using `=`:
+
+```javascript
+function showMessage(from, text = "no text given") {
+  console.log(`${from}: ${text}`);
+}
+
+showMessage("Ann"); // "Ann: no text given" (text defaults to "no text given")
+showMessage("Ann", undefined); // "Ann: no text given"
+```
+
+#### 2. Alternative & Legacy Default Fallbacks
+- **Using `if (param === undefined)`**:
+  ```javascript
+  function showMessage(from, text) {
+    if (text === undefined) {
+      text = 'no text given';
+    }
+  }
+  ```
+- **Using Logical OR (`||`)**:
+  ```javascript
+  function showMessage(from, text) {
+    text = text || 'no text given'; // Uses default if text is falsy (empty string, null, etc.)
+  }
+  ```
+- **Using Nullish Coalescing (`??`)**:
+  ```javascript
+  function showMessage(from, text) {
+    text = text ?? 'no text given'; // Uses default only if text is null or undefined
+  }
+  ```
+
+---
+
+### E. Returning Values
+
+A function can pass a calculation result back to the calling code using the `return` directive:
+
+```javascript
+function sum(a, b) {
+  return a + b; // Returns the sum of a and b
+}
+
+let result = sum(1, 2);
+console.log(result); // 3
+```
+
+#### 1. Implicit `undefined` Return
+- A function without an explicit `return` statement returns `undefined`.
+- A standalone `return;` without a value also returns `undefined`.
+
+```javascript
+function doNothing() {}
+console.log(doNothing() === undefined); // true
+
+function showAge(age) {
+  if (age < 18) return; // Exit function early
+  console.log("Access granted");
+}
+```
+
+#### 2. ⚠️ Critical Pitfall: Never Insert Newlines After `return`
+JavaScript automatically inserts semicolons (ASI) at line breaks. Placing a newline immediately after `return` causes JavaScript to interpret it as `return;`, returning `undefined`:
+
+```javascript
+// BAD: Returns undefined due to Automatic Semicolon Insertion (ASI)!
+function check() {
+  return
+    (a + b);
+}
+
+// GOOD: Keep opening bracket on the same line as return
+function checkFixed() {
+  return (
+    a + b
+  );
+}
+```
+
+---
+
+### F. Function Naming Conventions & Best Practices
+
+Functions represent **actions**, so their names should begin with a **verb** describing what they do.
+
+#### Common Verb Prefixes
+* **`get...`**: Retrieve and return a value (e.g., `getAge()`, `getUserData()`).
+* **`calc...`**: Calculate something (e.g., `calcSum()`, `calcTax()`).
+* **`create...`**: Create an entity or object (e.g., `createForm()`, `createElement()`).
+* **`check...`**: Perform a test and return a boolean (e.g., `checkPermission()`, `checkAge()`).
+* **`show...`**: Display something on screen (e.g., `showMessage()`, `showPrompt()`).
+
+```javascript
+// Clean, self-descriptive function names:
+showMessage();     // Shows a message
+getAge();          // Returns the age
+calcSum();         // Calculates a sum and returns it
+createForm();      // Creates a form
+checkPermission(); // Checks permission, returns true/false
+```
+
+> 💡 **The Self-Documenting Code Rule**: One function should perform **exactly one action**. If a function name is `getAge()`, it should only fetch the age — it should not display pop-ups or alter DOM elements.
+
+---
+
+## 13. Hands-On Assignment Walkthroughs & Solutions
 
 Complete solution code for all curriculum exercises covering basic math, variable reassignment, and percentage calculations:
 
@@ -967,7 +1172,7 @@ alert(num1 + num2); // Outputs: 3
 
 ---
 
-## 13. Best Practices & Common Pitfalls Cheat Sheet
+## 14. Best Practices & Common Pitfalls Cheat Sheet
 
 ### ✅ Do's
 - **Default to `const`**: Use `const` for all variable declarations by default; only switch to `let` when reassignment is required.
